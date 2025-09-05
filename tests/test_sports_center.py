@@ -1,4 +1,5 @@
 from tests.conftest import client
+import random
 
 
 # Teste de criação de sports center
@@ -7,7 +8,7 @@ def test_create_sports_center(client):
         "/sports_center/create",
         json={
             "name": "Centro Teste",
-            "cnpj": "12345678000100",
+            "cnpj": str(random.randint(0, 100000)),
             "latitude": -23.561684,
             "longitude": -46.655981,
             "photo_path": None,
@@ -25,19 +26,19 @@ def test_get_sports_center(client):
         "/sports_center/create",
         json={
             "name": "Centro Teste 2",
-            "cnpj": "12345678000101",
+            "cnpj": str(random.randint(0, 100000)),
             "latitude": -23.561684,
             "longitude": -46.655981,
             "photo_path": None,
             "description": "Outro campo de teste",
         },
     )
-    sc_id = create_resp.json()["id"]
+    sports_center_id = create_resp.json()["id"]
 
-    response = client.get(f"/sports_center/{sc_id}")
+    response = client.get(f"/sports_center/{sports_center_id}")
     assert response.status_code == 200
     data = response.json()
-    assert data["id"] == sc_id
+    assert data["id"] == sports_center_id
     assert data["name"] == "Centro Teste 2"
 
 

@@ -19,7 +19,7 @@ async def create_sports_center(
 ):
     try:
         new_id = create_sports_center_service(session, sports_center_create)
-        return {"id": new_id}
+        return {"message": "Centro esportivo criado com sucesso.","id": new_id}
     except ValueError as e:
         raise HTTPException(status_code=409, detail=str(e))
     except Exception as e:
