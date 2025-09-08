@@ -1,4 +1,4 @@
-# ⚽ BOLA MARCADA - Backend
+# ⚽ BOLA MARCADA - Backenda
 
 Este é o **backend** do projeto **BOLA MARCADA**, desenvolvido com **FastAPI**.  
 O objetivo do sistema é fornecer uma API rápida, segura e escalável para gerenciar os recursos da aplicação.
